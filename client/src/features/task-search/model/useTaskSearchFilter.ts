@@ -2,7 +2,9 @@ import { useCallback, useMemo } from 'react';
 import type { Task } from '../../../entities/task';
 
 /**
- * Multi-word AND search on task title (case-insensitive).
+ * Prefix match per word in the title (case-insensitive).
+ * Each query token must match the beginning of at least one word in the title (any position).
+ * Tokens are split by whitespace; AND between tokens.
  */
 export function useTaskSearchFilter(tasks: Task[], searchRaw: string) {
   const searchTerms = useMemo(
@@ -14,18 +16,20 @@ export function useTaskSearchFilter(tasks: Task[], searchRaw: string) {
 
   const matches = useCallback(
     (t: Task) => {
-      if (searchTerms.length === 0) return true;
-      const title = t.title.toLowerCase();
-      return searchTerms.every((term) => title.includes(term));
+      if (!isFiltering) return true;
+      const words = t.title.toLowerCase().split(/\s+/).filter(Boolean);
+      return searchTerms.every((term) =>
+        words.some((word) => word.startsWith(term)),
+      );
     },
-    [searchTerms],
+    [isFiltering, searchTerms],
   );
 
   const datesWithMatches = useMemo(() => {
     if (!isFiltering) return [];
     const set = new Set<string>();
-    for (const t of tasks) {
-      if (matches(t)) set.add(t.date);
+    for (const task of tasks) {
+      if (matches(task)) set.add(task.date);
     }
     return [...set].sort();
   }, [tasks, isFiltering, matches]);

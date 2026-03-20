@@ -94,6 +94,14 @@ export function DayCell({
   const onWrapKeyDown = useCallback(
     (e: KeyboardEvent<HTMLDivElement>) => {
       if (!onDayOpen || !compactUi) return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target?.closest(
+          'input, textarea, select, button, [contenteditable="true"]',
+        )
+      ) {
+        return;
+      }
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         onDayOpen();

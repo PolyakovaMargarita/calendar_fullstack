@@ -46,7 +46,10 @@ describe('Tasks API (e2e)', () => {
       .expect((res) => {
         expect(res.body).toHaveProperty('name', 'calendar-api');
         expect(res.body).toHaveProperty('tasks', '/api/tasks');
-        expect(res.body).toHaveProperty('holidays', '/api/holidays/:year?country=XX');
+        expect(res.body).toHaveProperty(
+          'holidays',
+          '/api/holidays/:year?country=XX',
+        );
       });
   });
 
@@ -62,5 +65,15 @@ describe('Tasks API (e2e)', () => {
 
   it('GET /api/tasks without query — 400', () => {
     return request(app.getHttpServer()).get('/api/tasks').expect(400);
+  });
+
+  it('GET /api/holidays/:year without country query — 200', () => {
+    return request(app.getHttpServer())
+      .get('/api/holidays/2025')
+      .expect(200)
+      .expect((res) => {
+        expect(typeof res.body).toBe('object');
+        expect(res.body).not.toBeNull();
+      });
   });
 });

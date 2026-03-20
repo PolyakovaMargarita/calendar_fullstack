@@ -1,11 +1,6 @@
-import {
-  BadRequestException,
-  Controller,
-  Get,
-  Param,
-  ParseIntPipe,
-  Query,
-} from '@nestjs/common';
+import { Controller, Get, Param, Query } from '@nestjs/common';
+import { GetHolidaysParamsDto } from './dto/get-holidays-params.dto';
+import { GetHolidaysQueryDto } from './dto/get-holidays-query.dto';
 import { HolidaysService } from './holidays.service';
 
 @Controller('holidays')
@@ -17,20 +12,10 @@ export class HolidaysController {
    * Nager.Date public holidays for one country (default US).
    */
   @Get(':year')
-  async getByYear(
-    @Param('year', new ParseIntPipe({ errorHttpStatusCode: 400 }))
-    year: number,
-    @Query('country') countryRaw?: string,
+  getByYear(
+    @Param() params: GetHolidaysParamsDto,
+    @Query() query: GetHolidaysQueryDto,
   ) {
-    if (year < 2000 || year > 2100) {
-      throw new BadRequestException('Year must be between 2000 and 2100');
-    }
-    const country = (countryRaw ?? 'US').trim().toUpperCase();
-    if (!/^[A-Z]{2}$/.test(country)) {
-      throw new BadRequestException(
-        'Invalid country: use ISO 3166-1 alpha-2 (e.g. ES, UA)',
-      );
-    }
-    return this.holidaysService.getByYear(year, country);
+    return this.holidaysService.getByYear(params.year, query.country ?? 'US');
   }
 }
