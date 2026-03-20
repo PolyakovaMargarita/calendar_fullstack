@@ -23,21 +23,21 @@
 
 ## Description
 
-Бэкенд календаря на [NestJS](https://nestjs.com/) + MongoDB (Mongoose). Префикс API: `api` (например, `http://localhost:4000/api/tasks`).
+Calendar backend on [NestJS](https://nestjs.com/) + MongoDB (Mongoose). Global API prefix: `api` (e.g. `http://localhost:4000/api/tasks`).
 
-**Переменные окружения:** см. `.env.example` (`PORT`, `MONGODB_URI`).
+**Environment:** see `.env.example` (`PORT`, `MONGODB_URI`).
 
-**Эндпоинты задач**
+**Task endpoints**
 
-| Метод | Путь | Описание |
-|--------|------|----------|
-| GET | `/api/tasks?from=YYYY-MM-DD&to=YYYY-MM-DD` | Задачи в диапазоне дат |
-| POST | `/api/tasks` | Тело: `{ "title", "date" }` |
-| PATCH | `/api/tasks/:id` | Частичное обновление (`title`, `date`, `order`) |
-| PUT | `/api/tasks/reorder` | `{ "date", "taskIds": [] }` — порядок внутри дня |
-| DELETE | `/api/tasks/:id` | Удаление |
+| Method | Path | Description |
+|--------|------|-------------|
+| GET | `/api/tasks?from=YYYY-MM-DD&to=YYYY-MM-DD` | Tasks in date range |
+| POST | `/api/tasks` | Body: `{ "title", "date" }` |
+| PATCH | `/api/tasks/:id` | Partial update (`title`, `date`, `order`) |
+| PUT | `/api/tasks/reorder` | `{ "date", "taskIds": [] }` — order within a day |
+| DELETE | `/api/tasks/:id` | Delete task |
 
-E2E-тесты используют `mongodb-memory-server` и не требуют локального MongoDB.
+E2E tests use `mongodb-memory-server` and do not require a local MongoDB.
 
 ## Project setup
 

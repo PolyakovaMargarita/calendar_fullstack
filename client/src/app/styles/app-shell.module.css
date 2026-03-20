@@ -1,0 +1,24 @@
+.root {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 16px 24px;
+  box-sizing: border-box;
+  background: #ececec;
+}
+
+@media (max-width: 1024px) {
+  .root {
+    padding: 16px 12px 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .root {
+    padding-top: max(12px, env(safe-area-inset-top));
+    padding-right: max(6px, env(safe-area-inset-right));
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+    padding-left: max(6px, env(safe-area-inset-left));
+  }
+}

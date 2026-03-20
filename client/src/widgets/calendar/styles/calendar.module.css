@@ -1,0 +1,287 @@
+/* Calendar widget shell & layout */
+
+.shell {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: min(1200px, 100%);
+  margin: 0 auto;
+  text-align: left;
+}
+
+.toolbar {
+  flex-shrink: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.toolbarEnd {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn {
+  font: inherit;
+  font-size: 14px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background: #fff;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #f4f4f4;
+}
+
+.monthTitle {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  color: #222;
+  min-width: 200px;
+}
+
+/* Fills viewport under toolbar; weekday row fixed, day rows share remaining height */
+.dndInner {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.calendarGrid {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.weekdayRow {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.dayGrid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  grid-auto-rows: minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.searchResults {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 520px;
+  padding-right: 0;
+}
+
+.searchResultsTitle {
+  margin: 0 0 4px;
+  font-size: 14px;
+  color: #555;
+}
+
+.emptySearch {
+  padding: 24px 16px;
+  text-align: center;
+  font-size: 15px;
+  color: #666;
+  background: #f5f5f5;
+  border: 1px dashed #ccc;
+  border-radius: 8px;
+}
+
+.weekdayHead {
+  min-width: 0;
+  padding: 8px 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  border: 1px solid #e8eaef;
+  background: #f4f6f9;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.err {
+  flex-shrink: 0;
+  color: #b91c1c;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.filterHint {
+  font-size: 13px;
+  color: #666;
+}
+
+.loadingHint {
+  font-size: 13px;
+  color: #666;
+  min-width: 5.5rem;
+  min-height: 1.25em;
+  display: inline-flex;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.loadingHintVisible {
+  opacity: 1;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .toolbar {
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .btn {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+
+  .monthTitle {
+    font-size: 20px;
+    min-width: 0;
+  }
+
+  .calendarGrid {
+    gap: 2px;
+  }
+
+  .weekdayRow,
+  .dayGrid {
+    gap: 2px;
+  }
+
+  .weekdayHead {
+    font-size: 11px;
+    padding: 6px 2px;
+  }
+
+  .filterHint {
+    font-size: 12px;
+  }
+
+  .searchResults {
+    max-width: 100%;
+  }
+}
+
+/* Phone: compact chrome above calendar; week grid unchanged */
+@media (max-width: 640px) {
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+
+  .toolbarEnd {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .monthTitle {
+    flex: 1 1 100%;
+    order: -1;
+    margin: 0;
+    padding: 0 0 2px;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .btn {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 32px;
+    padding: 4px 10px;
+    font-size: 13px;
+  }
+
+  .filterHint {
+    font-size: 11px;
+    line-height: 1.35;
+  }
+
+  .loadingHint {
+    font-size: 12px;
+  }
+
+  .err {
+    font-size: 13px;
+  }
+
+  /* Week fits the viewport: tight gaps + short weekday labels */
+  .calendarGrid {
+    gap: 1px;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .weekdayRow,
+  .dayGrid {
+    gap: 1px;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .weekdayHead {
+    font-size: 9px;
+    font-weight: 600;
+    padding: 2px 0;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    border-radius: 3px;
+    border-width: 1px;
+  }
+
+  .searchResultsTitle {
+    font-size: 13px;
+  }
+
+  .emptySearch {
+    font-size: 14px;
+    padding: 16px 12px;
+  }
+}

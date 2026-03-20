@@ -1,0 +1,17 @@
+{
+  "name": "calendar-fullstack",
+  "private": true,
+  "description": "Mongo in Docker; Nest + Vite run locally for development",
+  "scripts": {
+    "db": "docker compose up -d mongo",
+    "db:down": "docker compose stop mongo",
+    "db:logs": "docker compose logs -f mongo",
+    "dev:server": "npm --prefix server run start:dev",
+    "dev:client": "npm --prefix client run dev",
+    "dev": "concurrently -n server,client -c blue,magenta \"npm run dev:server\" \"wait-on -t 120000 -i 500 http-get://127.0.0.1:4000/api && npm run dev:client\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "wait-on": "^9.0.4"
+  }
+}

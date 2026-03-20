@@ -1,33 +1,29 @@
-# Calendar Fullstack (Docker)
+# Calendar Fullstack
 
-Run the whole stack via Docker Compose: MongoDB + NestJS API + React client (Nginx).
-
-## Quick start
+## Docker
 
 ```bash
 docker compose up --build
 ```
 
-After startup:
+- http://localhost:8080 — UI  
+- http://localhost:4000/api — API  
 
-- UI: http://localhost:8080
-- API root: http://localhost:4000/api (JSON with hints; tasks live under `/api/tasks`)
-- MongoDB: mongodb://localhost:27017
+## Local dev
 
-## Stop
-
-```bash
-docker compose down
-```
-
-Remove containers with database volume:
+Requires **Node 20+** and **Docker** (Mongo).
 
 ```bash
-docker compose down -v
+npm install
+npm run db
 ```
 
-## Services
+Copy `server/.env.example` to `server/.env` and set `MONGODB_URI=mongodb://127.0.0.1:27017/calendar_tasks`.
 
-- `mongo`: database with persistent volume `mongo-data`
-- `server`: NestJS API (`/api/tasks`)
-- `client`: React app served by Nginx, with `/api/*` proxied to `server:4000`
+From the **repository root**:
+
+```bash
+npm run dev
+```
+
+Client: http://localhost:5173 (`/api` proxied to port 4000).

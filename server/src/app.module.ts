@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
 import { AppController } from './app.controller';
+import { HolidaysModule } from './holidays/holidays.module';
 import { TasksModule } from './tasks/tasks.module';
 
 @Module({
@@ -16,6 +17,7 @@ import { TasksModule } from './tasks/tasks.module';
       }),
     }),
     TasksModule,
+    HolidaysModule,
   ],
   controllers: [AppController],
 })

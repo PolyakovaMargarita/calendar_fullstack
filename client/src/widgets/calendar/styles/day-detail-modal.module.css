@@ -1,0 +1,148 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: rgba(15, 23, 42, 0.45);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.panel {
+  width: 100%;
+  max-height: min(88dvh, 640px);
+  background: #f8fafc;
+  border-radius: 14px 14px 0 0;
+  box-shadow: 0 -8px 32px rgba(15, 23, 42, 0.18);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0 0 max(12px, env(safe-area-inset-bottom));
+}
+
+.header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px 8px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.closeBtn {
+  font: inherit;
+  font-size: 22px;
+  line-height: 1;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: #e2e8f0;
+  color: #475569;
+  cursor: pointer;
+}
+
+.closeBtn:hover {
+  background: #cbd5e1;
+}
+
+.holidaySection {
+  flex: 0 1 auto;
+  min-height: 0;
+  margin: 0 14px 8px;
+  padding: 8px 8px 8px 10px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #475569;
+  background: rgba(148, 163, 184, 0.15);
+  border-radius: 8px;
+  max-height: min(160px, 32dvh);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
+
+.holidayLine {
+  margin: 0 0 4px;
+}
+
+.holidayLine:last-child {
+  margin-bottom: 0;
+}
+
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 12px 8px 14px;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.addBlock {
+  flex-shrink: 0;
+  padding: 8px 14px 4px;
+  border-top: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.addForm {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.addInput {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: 16px;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.addBtn {
+  flex-shrink: 0;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid #93b4f4;
+  background: #fff;
+  color: #1e40af;
+  cursor: pointer;
+}
+
+.addBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.empty {
+  margin: 0;
+  padding: 16px 8px;
+  text-align: center;
+  font-size: 14px;
+  color: #64748b;
+}

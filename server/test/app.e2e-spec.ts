@@ -39,17 +39,18 @@ describe('Tasks API (e2e)', () => {
     await app?.close();
   });
 
-  it('GET /api — корень API', () => {
+  it('GET /api — API root', () => {
     return request(app.getHttpServer())
       .get('/api')
       .expect(200)
       .expect((res) => {
         expect(res.body).toHaveProperty('name', 'calendar-api');
         expect(res.body).toHaveProperty('tasks', '/api/tasks');
+        expect(res.body).toHaveProperty('holidays', '/api/holidays/:year?country=XX');
       });
   });
 
-  it('GET /api/tasks?from&to — список задач', () => {
+  it('GET /api/tasks?from&to — task list', () => {
     return request(app.getHttpServer())
       .get('/api/tasks')
       .query({ from: '2025-01-01', to: '2025-01-31' })
@@ -59,7 +60,7 @@ describe('Tasks API (e2e)', () => {
       });
   });
 
-  it('GET /api/tasks без query — 400', () => {
+  it('GET /api/tasks without query — 400', () => {
     return request(app.getHttpServer()).get('/api/tasks').expect(400);
   });
 });
