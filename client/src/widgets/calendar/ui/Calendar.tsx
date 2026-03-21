@@ -1,5 +1,5 @@
 import { DndContext, DragOverlay } from "@dnd-kit/core";
-import { useCallback, useState } from "react";
+import { useCallback, useState, type ChangeEvent } from "react";
 import { sortTasksForDay } from "../../../entities/task";
 import {
   HolidayCountrySelect,
@@ -25,6 +25,14 @@ import { DayCell } from "./DayCell";
 import { DayDetailModal } from "./DayDetailModal";
 import { TaskDragPreview } from "./TaskCard";
 
+/** Same range as holidays API validation (server). */
+const CALENDAR_YEAR_MIN = 1900;
+const CALENDAR_YEAR_MAX = 2100;
+const CALENDAR_YEAR_OPTIONS = Array.from(
+  { length: CALENDAR_YEAR_MAX - CALENDAR_YEAR_MIN + 1 },
+  (_, i) => CALENDAR_YEAR_MIN + i,
+);
+
 function formatModalDayTitle(dateStr: string) {
   const d = parseYMDLocal(dateStr);
   return d.toLocaleDateString(undefined, {
@@ -43,7 +51,8 @@ export function Calendar({ search }: Props) {
   const {
     year,
     month,
-    monthTitle,
+    monthName,
+    setYear,
     cells,
     range,
     goToday,
@@ -101,6 +110,14 @@ export function Calendar({ search }: Props) {
     goToday();
   }, [goToday]);
 
+  const handleYearChange = useCallback(
+    (e: ChangeEvent<HTMLSelectElement>) => {
+      setMobileDayModal(null);
+      setYear(Number(e.target.value));
+    },
+    [setYear],
+  );
+
   return (
     <div className={styles.shell}>
       <div className={styles.toolbar}>
@@ -112,7 +129,21 @@ export function Calendar({ search }: Props) {
           >
             ←
           </button>
-          <h1 className={styles.monthTitle}>{monthTitle}</h1>
+          <div className={styles.monthHeading}>
+            <h1 className={styles.monthTitle}>{monthName}</h1>
+            <select
+              className={styles.yearSelect}
+              value={year}
+              onChange={handleYearChange}
+              aria-label="Year"
+            >
+              {CALENDAR_YEAR_OPTIONS.map((y) => (
+                <option key={y} value={y}>
+                  {y}
+                </option>
+              ))}
+            </select>
+          </div>
           <button
             className={styles.btn}
             type="button"

@@ -6,9 +6,9 @@ export function useCalendarMonth(initial = new Date()) {
   const [year, setYear] = useState(initial.getFullYear());
   const [month, setMonth] = useState(initial.getMonth() + 1);
 
-  const monthTitle = useMemo(() => {
+  const monthName = useMemo(() => {
     const d = new Date(year, month - 1, 1);
-    return d.toLocaleString('en-US', { month: 'long', year: 'numeric' });
+    return d.toLocaleString('en-US', { month: 'long' });
   }, [year, month]);
 
   const cells = useMemo(() => getMonthGrid(year, month), [year, month]);
@@ -37,7 +37,8 @@ export function useCalendarMonth(initial = new Date()) {
   return {
     year,
     month,
-    monthTitle,
+    monthName,
+    setYear,
     cells,
     range,
     goToday,

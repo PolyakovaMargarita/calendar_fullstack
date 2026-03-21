@@ -34,6 +34,14 @@
   gap: 8px;
 }
 
+.monthHeading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
 .btn {
   font: inherit;
   font-size: 14px;
@@ -48,12 +56,34 @@
   background: #f4f4f4;
 }
 
+/* ~widest en-US month (“September”); em tracks font-size so toolbar doesn’t jump */
 .monthTitle {
+  display: inline-block;
+  flex-shrink: 0;
+  box-sizing: border-box;
   margin: 0;
   font-size: 22px;
   font-weight: 600;
   color: #222;
-  min-width: 200px;
+  min-width: 10.8em;
+  text-align: left;
+}
+
+.yearSelect {
+  font: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background: #fff;
+  color: #222;
+  cursor: pointer;
+  max-width: 100%;
+}
+
+.yearSelect:hover {
+  border-color: #999;
 }
 
 /* Fills viewport under toolbar; weekday row fixed, day rows share remaining height */
@@ -170,7 +200,11 @@
 
   .monthTitle {
     font-size: 20px;
-    min-width: 0;
+  }
+
+  .yearSelect {
+    font-size: 16px;
+    padding: 4px 8px;
   }
 
   .calendarGrid {
@@ -218,16 +252,27 @@
     gap: 6px;
   }
 
-  .monthTitle {
+  .monthHeading {
     flex: 1 1 100%;
     order: -1;
-    margin: 0;
+    justify-content: center;
+    flex-wrap: wrap;
+    width: 100%;
     padding: 0 0 2px;
+    gap: 6px;
+  }
+
+  .monthTitle {
+    margin: 0;
     font-size: 15px;
     font-weight: 600;
     text-align: center;
-    min-width: 0;
-    width: 100%;
+    min-width: 10.8em;
+  }
+
+  .yearSelect {
+    font-size: 14px;
+    padding: 4px 8px;
   }
 
   .btn {
