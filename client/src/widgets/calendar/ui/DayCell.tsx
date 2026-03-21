@@ -180,7 +180,7 @@ export function DayCell({
             >
               <input
                 ref={inputRef}
-                className={styles.input}
+                className={cn(styles.input, styles.inputGhost)}
                 name="newTaskTitle"
                 placeholder="New task…"
                 aria-label="New task title. Press Enter to add, Escape to cancel."
@@ -279,7 +279,7 @@ export function DayCell({
             >
               <input
                 ref={inputRef}
-                className={styles.input}
+                className={cn(styles.input, styles.inputGhost)}
                 name="newTaskTitle"
                 placeholder="New task…"
                 aria-label="New task title. Press Enter to add, Escape to cancel."
@@ -297,14 +297,16 @@ export function DayCell({
               />
             </form>
           ) : (
-            <button
-              type="button"
-              className={styles.addTrigger}
-              aria-label="Add task"
-              onClick={() => setComposerOpen(true)}
-            >
-              + Add task
-            </button>
+            <div className={styles.footerPlusRow}>
+              <button
+                type="button"
+                className={cn(styles.addTrigger, styles.addTriggerFooter)}
+                aria-label="Add task"
+                onClick={() => setComposerOpen(true)}
+              >
+                +
+              </button>
+            </div>
           )}
         </div>
       ) : null}

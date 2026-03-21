@@ -1,6 +1,7 @@
-/* Day cell — scroll: holidays + tasks; desktop: “Add task” pinned in footer; mobile: “+” in header row */
+/* Day cell — scroll: holidays + tasks; desktop: “+” (add) bottom-left in cell; mobile: “+” in header row */
 
 .wrap {
+  position: relative;
   height: 100%;
   min-height: 0;
   min-width: 0;
@@ -185,15 +186,50 @@
   overflow-x: hidden;
 }
 
-/* Pinned below scroll — does not scroll with holidays/tasks */
+/*
+ * Desktop footer: collapsed “+” is position:absolute (no flex height); scroll/tasks use full cell.
+ * Open composer: footer returns to normal flow under .cellScroll.
+ */
 .cellFooter {
   flex-shrink: 0;
   width: 100%;
   min-width: 0;
   margin-top: 0;
-  padding-top: 6px;
-  border-top: 1px solid rgba(203, 213, 225, 0.55);
-  background: rgba(255, 255, 255, 0.78);
+  border-top: none;
+  background: rgba(211, 243, 212, 0.78);
+  border-radius: 6px;
+}
+
+.cellFooter:has(.footerPlusRow) {
+  position: absolute;
+  bottom: 3px;
+  left: 3px;
+  right: auto;
+  top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: max-content;
+  max-width: calc(100% - 12px);
+  padding: 1px;
+  margin: 0;
+  box-sizing: border-box;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.cellFooter:has(.footerPlusRow) > * {
+  pointer-events: auto;
+}
+
+.cellFooter:has(.addFormInFooter) {
+  position: static;
+  width: 100%;
+  max-width: none;
+  padding-top: 4px;
+  z-index: auto;
+  pointer-events: auto;
+  background: #fff;
 }
 
 .addFormInFooter {
@@ -206,10 +242,38 @@
   margin-top: 0;
 }
 
-/* Collapsed: compact trigger; expanded: input takes width, small Add beside it */
+.footerPlusRow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.cellFooter:has(.footerPlusRow) .footerPlusRow {
+  justify-content: flex-start;
+  width: auto;
+  line-height: 0;
+}
+
+.inputGhost {
+  background: transparent;
+  border-color: rgba(203, 213, 225, 0.55);
+  box-shadow: none;
+}
+
+.inputGhost:focus {
+  outline: none;
+}
+
+.inputGhost:focus-visible {
+  background: rgba(255, 255, 255, 0.35);
+  border-color: rgba(148, 163, 184, 0.75);
+}
+
+/* Compact + trigger (never full cell width) */
 .addTrigger {
   flex-shrink: 0;
-  width: 100%;
+  width: auto;
   padding: 7px 10px;
   border: 1px dashed #c5ced9;
   border-radius: 6px;
@@ -218,7 +282,7 @@
   font-size: 12px;
   font-weight: 600;
   color: #64748b;
-  text-align: left;
+  text-align: center;
   cursor: pointer;
   box-sizing: border-box;
 }
@@ -232,6 +296,32 @@
 .addTrigger:focus-visible {
   outline: 2px solid #93b4f4;
   outline-offset: 1px;
+}
+
+/* Desktop footer: square hit target, glyph centered (avoids baseline “sitting low”) */
+.addTriggerFooter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1;
+  color: #64748b;
+  border-radius: 6px;
+}
+
+.addTriggerFooter:hover {
+  background: rgba(148, 163, 184, 0.12);
+  color: #334155;
+  border-color: transparent;
 }
 
 /* Only the trigger button or only the input — never both; no second Add in form */
@@ -362,10 +452,13 @@
     align-items: center;
     justify-content: center;
     justify-self: end;
+    width: 18px;
+    height: 18px;
     max-width: 100%;
     min-width: 0;
-    padding: 0 3px;
-    font-size: 10px;
+    padding: 0;
+    margin: 0;
+    font-size: 12px;
     font-weight: 700;
     line-height: 1;
     border-radius: 3px;
