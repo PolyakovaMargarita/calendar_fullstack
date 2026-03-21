@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
 import { deleteTask } from '../../../entities/task';
+import { getApiErrorMessage } from '../../../shared/lib/errors';
 
 export function useDeleteTask(
   reloadTasks: () => Promise<void>,
@@ -11,7 +12,7 @@ export function useDeleteTask(
         await deleteTask(id);
         await reloadTasks();
       } catch (e) {
-        setError(e instanceof Error ? e.message : 'Delete failed');
+        setError(getApiErrorMessage(e, 'Could not delete the task.'));
       }
     },
     [reloadTasks, setError],

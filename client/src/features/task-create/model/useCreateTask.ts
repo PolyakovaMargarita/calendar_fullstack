@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
 import { createTask } from '../../../entities/task';
+import { getApiErrorMessage } from '../../../shared/lib/errors';
 
 export function useCreateTask(
   reloadTasks: () => Promise<void>,
@@ -11,7 +12,7 @@ export function useCreateTask(
         await createTask(title, dateStr);
         await reloadTasks();
       } catch (e) {
-        setError(e instanceof Error ? e.message : 'Create failed');
+        setError(getApiErrorMessage(e, 'Could not create the task.'));
       }
     },
     [reloadTasks, setError],

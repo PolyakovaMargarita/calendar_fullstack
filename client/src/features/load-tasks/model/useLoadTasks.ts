@@ -1,6 +1,7 @@
 import axios from 'axios';
 import { useCallback, useEffect, useState } from 'react';
 import { fetchTasks, type Task } from '../../../entities/task';
+import { getApiErrorMessage } from '../../../shared/lib/errors';
 
 type Range = { from: string; to: string };
 
@@ -20,7 +21,9 @@ export function useLoadTasks(range: Range) {
         // Axios uses CanceledError on AbortSignal; not DOMException "AbortError".
         if (axios.isCancel(e)) return;
         if (e instanceof Error && e.name === 'AbortError') return;
-        setError(e instanceof Error ? e.message : 'Failed to load tasks');
+        setError(
+          getApiErrorMessage(e, 'Could not load tasks. Please try again.'),
+        );
       } finally {
         setLoading(false);
       }

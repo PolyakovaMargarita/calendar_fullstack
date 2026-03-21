@@ -15,6 +15,7 @@ import {
 } from 'react';
 import { flushSync } from 'react-dom';
 import { taskMapById, type Task } from '../../../entities/task';
+import { getApiErrorMessage } from '../../../shared/lib/errors';
 import { executeDragApi } from './executeDragApi';
 import { optimisticTasksAfterDrag } from './optimisticTasksAfterDrag';
 
@@ -64,7 +65,7 @@ export function useTaskDrag({ tasks, setTasks, setError }: Params) {
       void executeDragApi(event, snapshot).catch((e: unknown) => {
         flushSync(() => setTasks(snapshot));
         setError(
-          e instanceof Error ? e.message : 'Could not save order',
+          getApiErrorMessage(e, 'Could not save task order. Please try again.'),
         );
       });
     },

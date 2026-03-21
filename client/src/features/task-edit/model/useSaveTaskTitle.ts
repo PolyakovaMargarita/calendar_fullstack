@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
 import { patchTask } from '../../../entities/task';
+import { getApiErrorMessage } from '../../../shared/lib/errors';
 
 export function useSaveTaskTitle(
   reloadTasks: () => Promise<void>,
@@ -11,7 +12,7 @@ export function useSaveTaskTitle(
         await patchTask(id, { title });
         await reloadTasks();
       } catch (e) {
-        setError(e instanceof Error ? e.message : 'Update failed');
+        setError(getApiErrorMessage(e, 'Could not update the task.'));
       }
     },
     [reloadTasks, setError],
