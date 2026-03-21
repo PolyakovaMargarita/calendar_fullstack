@@ -1,5 +1,6 @@
 import { DndContext, DragOverlay } from "@dnd-kit/core";
-import { useCallback, useState, type ChangeEvent } from "react";
+import { useCallback, useMemo, useState } from "react";
+import { Dropdown } from "../../../shared/components/dropdown";
 import { sortTasksForDay } from "../../../entities/task";
 import {
   HolidayCountrySelect,
@@ -26,7 +27,7 @@ import { DayDetailModal } from "./DayDetailModal";
 import { TaskDragPreview } from "./TaskCard";
 
 /** Same range as holidays API validation (server). */
-const CALENDAR_YEAR_MIN = 1900;
+const CALENDAR_YEAR_MIN = 1950;
 const CALENDAR_YEAR_MAX = 2100;
 const CALENDAR_YEAR_OPTIONS = Array.from(
   { length: CALENDAR_YEAR_MAX - CALENDAR_YEAR_MIN + 1 },
@@ -111,11 +112,20 @@ export function Calendar({ search }: Props) {
   }, [goToday]);
 
   const handleYearChange = useCallback(
-    (e: ChangeEvent<HTMLSelectElement>) => {
+    (v: string) => {
       setMobileDayModal(null);
-      setYear(Number(e.target.value));
+      setYear(Number(v));
     },
     [setYear],
+  );
+
+  const yearSelectOptions = useMemo(
+    () =>
+      CALENDAR_YEAR_OPTIONS.map((y) => ({
+        value: String(y),
+        label: y,
+      })),
+    [],
   );
 
   return (
@@ -131,18 +141,14 @@ export function Calendar({ search }: Props) {
           </button>
           <div className={styles.monthHeading}>
             <h1 className={styles.monthTitle}>{monthName}</h1>
-            <select
-              className={styles.yearSelect}
-              value={year}
-              onChange={handleYearChange}
+            <Dropdown
+              value={String(year)}
+              options={yearSelectOptions}
+              onValueChange={handleYearChange}
               aria-label="Year"
-            >
-              {CALENDAR_YEAR_OPTIONS.map((y) => (
-                <option key={y} value={y}>
-                  {y}
-                </option>
-              ))}
-            </select>
+              align="end"
+              triggerClassName={styles.yearSelect}
+            />
           </div>
           <button
             className={styles.btn}

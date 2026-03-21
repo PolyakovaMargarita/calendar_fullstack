@@ -69,21 +69,13 @@
   text-align: left;
 }
 
+/* Year dropdown trigger: compact next to month title */
 .yearSelect {
-  font: inherit;
   font-size: 18px;
   font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 6px;
-  border: 1px solid #ccc;
-  background: #fff;
-  color: #222;
-  cursor: pointer;
-  max-width: 100%;
-}
-
-.yearSelect:hover {
-  border-color: #999;
+  width: auto;
+  max-width: 7.5rem;
+  flex-shrink: 0;
 }
 
 /* Fills viewport under toolbar; weekday row fixed, day rows share remaining height */
@@ -272,7 +264,6 @@
 
   .yearSelect {
     font-size: 14px;
-    padding: 4px 8px;
   }
 
   .btn {

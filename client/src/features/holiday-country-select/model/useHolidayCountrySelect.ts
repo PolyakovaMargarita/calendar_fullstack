@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState, type ChangeEvent } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { getResolvedCountryCode } from '../../../shared/lib/user-country';
 import {
   readHolidayCountryOverride,
@@ -17,19 +17,15 @@ export function useHolidayCountrySelect() {
 
   const selectValue = holidayCountryOverride ?? 'AUTO';
 
-  const onHolidayCountryChange = useCallback(
-    (e: ChangeEvent<HTMLSelectElement>) => {
-      const v = e.target.value;
-      if (v === 'AUTO') {
-        writeHolidayCountryOverride(null);
-        setHolidayCountryOverride(null);
-      } else {
-        writeHolidayCountryOverride(v);
-        setHolidayCountryOverride(v);
-      }
-    },
-    [],
-  );
+  const onHolidayCountryChange = useCallback((v: string) => {
+    if (v === 'AUTO') {
+      writeHolidayCountryOverride(null);
+      setHolidayCountryOverride(null);
+    } else {
+      writeHolidayCountryOverride(v);
+      setHolidayCountryOverride(v);
+    }
+  }, []);
 
   return {
     holidayCountryOverride,

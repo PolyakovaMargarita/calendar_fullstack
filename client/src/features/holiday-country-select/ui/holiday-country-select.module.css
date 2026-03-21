@@ -1,49 +1,21 @@
-.label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
-  color: #333;
-  flex-wrap: wrap;
+/**
+ * Stable toolbar width: longest labels (e.g. “United Arab Emirates (AE)”)
+ * stay ellipsis inside a fixed row; switching country does not resize the block.
+ */
+.field {
+  width: min(22.5rem, 100%);
+  /* Never narrower than 200px when the parent allows (capped at 100%). */
+  min-width: max(250px, min(22.5rem, 100%));
+  max-width: 100%;
+  flex-wrap: nowrap;
 }
 
-.select {
-  font: inherit;
-  font-size: 14px;
-  padding: 6px 10px;
-  border-radius: 6px;
-  border: 1px solid #ccc;
-  background: #fff;
-  max-width: 260px;
+.control {
+  flex: 1 1 0;
+  min-width: 0;
 }
 
-@media (max-width: 1024px) {
-  .label {
-    font-size: 13px;
-  }
-
-  .select {
-    font-size: 13px;
-    max-width: 100%;
-  }
-}
-
-@media (max-width: 640px) {
-  .label {
-    flex-direction: row;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 6px 8px;
-    font-size: 12px;
-  }
-
-  .select {
-    flex: 1 1 140px;
-    min-width: 0;
-    width: auto;
-    max-width: none;
-    min-height: 32px;
-    padding: 4px 8px;
-    font-size: 14px;
-  }
+.trigger {
+  max-width: none;
+  width: 100%;
 }
